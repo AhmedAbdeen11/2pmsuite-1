@@ -1,20 +1,19 @@
-# 2PM — Leadership & Organizational Performance
+# 2PM Suite™ — Leadership & Organizational Performance
 
-Official business website for **2PM | Leadership & Organizational Performance (Practice Excellence)**, showcasing our six integrated areas of expertise, executive facilitation programs, and the 2PM Practice Excellence platform.
+Official business website for **2PM Suite™ | Leadership & Organizational Performance (Practice Excellence)**, founded by Angie Latif.
 
-## Highlights
+## Contents
 
-- **Our Areas of Expertise**: All six core pillars with interactive program detail modals (`Leadership Development`, `Team Performance & Organizational Effectiveness`, `Strategy, Growth & Business Performance`, `Professional Development`, `Executive Advisory & Consulting`, and `Executive Communications & Thought Leadership`).
-- **Executive Facilitation**: Expandable showcase of all six signature facilitated programs (`Leadership Offsites`, `Team Vision, Values and Brand Workshops`, `Annual Business Planning Offsite`, `Five-Year Vision Workshops`, `Innovation Workshops`, and `Executive Retreats`).
-- **2PM Practice Excellence Platform**: Interactive live workspace preview featuring `Command Center`, `Leadership`, `Business`, and the `Team` Scenario Builder with real-time impact analysis.
-- **Consultation Inquiry Flow**: Context-aware consultation form that pre-selects offerings from any program card or facilitation session.
+- **Our Areas of Expertise**: Leadership Development; Team Performance & Organizational Effectiveness; Strategy, Growth & Business Performance; Professional Development; Executive Advisory & Consulting; Executive Communications & Thought Leadership.
+- **Core Programs & Approach**: Three pillars (*Align Leaders*, *Empower Teams*, *Drive Results*), nine signature programs, and the *Discover → Engage → Develop → Execute* approach.
+- **Executive Facilitation**: Leadership Offsites; Team Vision, Values and Brand Workshops; Annual Business Planning Offsite; Five-Year Vision Workshops; Innovation Workshops; Executive Retreats.
+- **2PM Practice Excellence Platform**: Preview of the digital practice management workspace with full-size lightbox view.
+- **Founder & Inquiry**: Angie Latif founder profile and direct inquiry form.
 
 ## Local Preview
 
-Because this site uses zero-dependency static HTML, CSS, and JavaScript, you can open `index.html` directly or serve it locally with Python:
-
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8123
 ```
 
-Then visit `http://localhost:8000`.
+Open `http://localhost:8123` in your browser.
