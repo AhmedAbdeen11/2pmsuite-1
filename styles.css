@@ -1043,7 +1043,7 @@ main {
   display: grid;
   grid-template-columns: 240px 1fr;
   gap: 44px;
-  align-items: center;
+  align-items: start;
 }
 
 .founder-portrait-wrap {
@@ -1069,10 +1069,17 @@ main {
 }
 
 .founder-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   font-size: 15.5px;
-  line-height: 1.75;
+  line-height: 1.72;
   color: var(--ink-body);
-  margin: 0 0 24px;
+  margin: 0 0 26px;
+}
+
+.founder-bio p {
+  margin: 0;
 }
 
 .founder-links {

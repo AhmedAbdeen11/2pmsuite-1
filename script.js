@@ -156,7 +156,7 @@
         }
 
         feedback.style.color = 'var(--teal-700)';
-        feedback.textContent = `Thank you, ${name}. Your inquiry has been received—we will follow up directly.`;
+        feedback.textContent = `Thank you, ${name}. Your inquiry has been received—Angie will follow up directly.`;
         inquiryForm.reset();
       } catch (err) {
         console.error('Inquiry submission error:', err);
