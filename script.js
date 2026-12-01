@@ -1,6 +1,6 @@
 /* ==========================================================================
    2PM Suite™ — Leadership & Organizational Performance
-   Navigation, Lightbox, Pre-fill & Inquiry Delivery
+   Navigation, Program Pillar Tabs, Pre-fill & Inquiry Delivery
    ========================================================================== */
 
 (function () {
@@ -32,6 +32,52 @@
   }
 
   /* ------------------------------------------------------------------------
+     Core Programs Pillar Tab Bar (Overview | Align Leaders | Empower Teams | Drive Results)
+     ------------------------------------------------------------------------ */
+  const pillarTabs = document.querySelectorAll('[data-pillar-tab]');
+  const pillarCards = document.querySelectorAll('[data-pillar]');
+
+  function activatePillarTab(target) {
+    pillarTabs.forEach((btn) => {
+      const isActive = btn.getAttribute('data-pillar-tab') === target;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+
+    pillarCards.forEach((card) => {
+      const pillar = card.getAttribute('data-pillar');
+      if (target === 'all') {
+        card.classList.remove('is-hidden', 'is-spotlight');
+      } else if (pillar === target) {
+        card.classList.remove('is-hidden');
+        card.classList.add('is-spotlight');
+      } else {
+        card.classList.add('is-hidden');
+        card.classList.remove('is-spotlight');
+      }
+    });
+  }
+
+  pillarTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activatePillarTab(btn.getAttribute('data-pillar-tab'));
+    });
+  });
+
+  // Hero pillar links jump to #programs and focus that pillar
+  document.querySelectorAll('[data-pillar-jump]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const target = link.getAttribute('data-pillar-jump');
+      activatePillarTab(target);
+      const programsEl = document.getElementById('programs');
+      if (programsEl) {
+        e.preventDefault();
+        programsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
      Inquiry Topic Pre-fill from Facilitation & Offering Links
      ------------------------------------------------------------------------ */
   const topicSelect = document.getElementById('contactTopic');
@@ -51,54 +97,6 @@
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
-  });
-
-  /* ------------------------------------------------------------------------
-     Platform Screenshot Lightbox
-     ------------------------------------------------------------------------ */
-  const lightboxTrigger = document.getElementById('platformLightboxTrigger');
-  const lightbox = document.getElementById('platformLightbox');
-  const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
-
-  function openLightbox() {
-    if (!lightbox) return;
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    if (lightboxCloseBtn) lightboxCloseBtn.focus();
-  }
-
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  if (lightboxTrigger) {
-    lightboxTrigger.addEventListener('click', openLightbox);
-    lightboxTrigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightbox();
-      }
-    });
-  }
-
-  if (lightboxCloseBtn) {
-    lightboxCloseBtn.addEventListener('click', closeLightbox);
-  }
-
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
-      closeLightbox();
-    }
   });
 
   /* ------------------------------------------------------------------------
